@@ -1,0 +1,12 @@
+---
+applications:
+- name: cdc-dump-s3-service
+  memory: 256M
+  disk_quota: 512M
+  random-route: true
+  buildpack: sap_nodejs_buildpack
+  command: npm run start
+  services:
+  - s3-bucket-service # Replace with your S3 service instance name
+  env:
+    S3_BUCKET_NAME: your-s3-bucket-name # Replace with your S3 bucket name
